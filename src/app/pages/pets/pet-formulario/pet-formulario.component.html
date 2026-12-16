@@ -1,0 +1,54 @@
+<p-fieldset>
+  <ng-template pTemplate="header">
+    <div class="flex align-items-center text-primary">
+      <span class="pi pi-heart mr-2"></span>
+      <span class="font-bold text-lg">{{ pet ? 'Editar pet' : 'Novo pet' }}</span>
+    </div>
+  </ng-template>
+
+  <form [formGroup]="formulario" (ngSubmit)="salvar()">
+    <div class="field">
+      <label for="nomPet">Nome do pet <span class="obrigatorio">*</span></label>
+      <input id="nomPet" type="text" pInputText formControlName="nomPet" class="w-full">
+      <app-erro-campo [controle]="formulario.controls.nomPet"></app-erro-campo>
+    </div>
+
+    <div class="field">
+      <label for="txEspecie">Espécie <span class="obrigatorio">*</span></label>
+      <p-dropdown inputId="txEspecie" formControlName="txEspecie" [options]="especies" optionLabel="label" optionValue="value"
+        placeholder="Selecione" styleClass="w-full"></p-dropdown>
+      <app-erro-campo [controle]="formulario.controls.txEspecie"></app-erro-campo>
+    </div>
+
+    <div class="field" *ngIf="ehCao">
+      <label for="txPorte">Porte <span class="obrigatorio">*</span></label>
+      <p-dropdown inputId="txPorte" formControlName="txPorte" [options]="portes" optionLabel="label" optionValue="value"
+        placeholder="Selecione" styleClass="w-full"></p-dropdown>
+      <app-erro-campo [controle]="formulario.controls.txPorte"></app-erro-campo>
+    </div>
+
+    <div class="field">
+      <label for="dtValidadeVacina">Vacina válida até <span class="obrigatorio">*</span></label>
+      <input id="dtValidadeVacina" type="date" pInputText formControlName="dtValidadeVacina" class="w-full">
+      <app-erro-campo [controle]="formulario.controls.dtValidadeVacina"></app-erro-campo>
+    </div>
+
+    <div class="field">
+      <label for="nomTutor">Nome do tutor <span class="obrigatorio">*</span></label>
+      <input id="nomTutor" type="text" pInputText formControlName="nomTutor" class="w-full">
+      <app-erro-campo [controle]="formulario.controls.nomTutor"></app-erro-campo>
+    </div>
+
+    <div class="field">
+      <label for="txTelefoneTutor">Telefone do tutor <span class="obrigatorio">*</span></label>
+      <input id="txTelefoneTutor" type="text" pInputText formControlName="txTelefoneTutor" class="w-full" placeholder="(61) 99999-0000">
+      <app-erro-campo [controle]="formulario.controls.txTelefoneTutor"
+        mensagemFormato="Informe DDD + número, ex.: (61) 99999-0000."></app-erro-campo>
+    </div>
+
+    <div class="flex gap-2">
+      <button pButton type="submit" icon="pi pi-check" class="p-button-raised" [label]="pet ? 'Salvar alterações' : 'Cadastrar pet'"></button>
+      <button *ngIf="pet" pButton type="button" label="Cancelar edição" class="p-button-outlined p-button-secondary" (click)="cancelado.emit()"></button>
+    </div>
+  </form>
+</p-fieldset>

@@ -1,0 +1,53 @@
+<div class="grid">
+  <div class="col-12 lg:col-4">
+    <app-pet-formulario [pet]="petEdicao" (salvo)="aoSalvar()" (cancelado)="petEdicao = null"></app-pet-formulario>
+  </div>
+
+  <div class="col-12 lg:col-8">
+    <p-fieldset>
+      <ng-template pTemplate="header">
+        <div class="flex align-items-center text-primary">
+          <span class="pi pi-list mr-2"></span>
+          <span class="font-bold text-lg">Pets cadastrados</span>
+        </div>
+      </ng-template>
+
+      <p-table [value]="pets" [paginator]="true" [rows]="10" styleClass="p-datatable-sm">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Pet</th>
+            <th>Vacina válida até</th>
+            <th>Tutor</th>
+            <th class="text-center">Ações</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-pet>
+          <tr>
+            <td>
+              <div class="font-bold">{{ pet.nomPet }}</div>
+              <small>{{ descricaoEspecie(pet) }}</small>
+            </td>
+            <td>{{ pet.dtValidadeVacina | date: 'dd/MM/yyyy' }}</td>
+            <td>
+              <div>{{ pet.nomTutor }}</div>
+              <small>{{ pet.txTelefoneTutor }}</small>
+            </td>
+            <td class="text-center white-space-nowrap">
+              <button pButton type="button" icon="pi pi-pencil" class="p-button-rounded p-button-text" title="Editar"
+                (click)="editar(pet)"></button>
+              <button pButton type="button" icon="pi pi-trash" class="p-button-rounded p-button-text p-button-danger" title="Excluir"
+                (click)="excluir($event, pet)"></button>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="4">Nenhum pet cadastrado.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-fieldset>
+  </div>
+</div>
+
+<p-confirmPopup></p-confirmPopup>

@@ -1,0 +1,40 @@
+<p-fieldset>
+  <ng-template pTemplate="header">
+    <div class="flex align-items-center text-primary">
+      <span class="pi pi-calendar-plus mr-2"></span>
+      <span class="font-bold text-lg">{{ reserva ? 'Editar reserva' : 'Nova reserva' }}</span>
+    </div>
+  </ng-template>
+
+  <form [formGroup]="formulario" (ngSubmit)="salvar()">
+    <div class="field">
+      <label for="codPet">Pet <span class="obrigatorio">*</span></label>
+      <p-dropdown inputId="codPet" formControlName="codPet" [options]="pets" optionLabel="nomPet" optionValue="codPet"
+        [filter]="true" filterBy="nomPet" placeholder="Selecione" emptyMessage="Nenhum pet cadastrado" styleClass="w-full"></p-dropdown>
+      <app-erro-campo [controle]="formulario.controls.codPet"></app-erro-campo>
+    </div>
+
+    <div class="field">
+      <label for="dtEntrada">Entrada <span class="obrigatorio">*</span></label>
+      <input id="dtEntrada" type="date" pInputText formControlName="dtEntrada" class="w-full">
+      <app-erro-campo [controle]="formulario.controls.dtEntrada"></app-erro-campo>
+    </div>
+
+    <div class="field">
+      <label for="dtSaida">Saída <span class="obrigatorio">*</span></label>
+      <input id="dtSaida" type="date" pInputText formControlName="dtSaida" class="w-full">
+      <app-erro-campo [controle]="formulario.controls.dtSaida"></app-erro-campo>
+      <small *ngIf="saidaAntesEntrada" class="p-error block mt-1">A saída deve ser depois da entrada.</small>
+    </div>
+
+    <div class="field-checkbox">
+      <p-checkbox inputId="stBanho" formControlName="stBanho" [binary]="true"></p-checkbox>
+      <label for="stBanho">Incluir banho ({{ valorBanho | currency }})</label>
+    </div>
+
+    <div class="flex gap-2">
+      <button pButton type="submit" icon="pi pi-check" class="p-button-raised" [label]="reserva ? 'Salvar alterações' : 'Cadastrar reserva'"></button>
+      <button *ngIf="reserva" pButton type="button" label="Cancelar edição" class="p-button-outlined p-button-secondary" (click)="cancelado.emit()"></button>
+    </div>
+  </form>
+</p-fieldset>
